@@ -101,7 +101,7 @@ A PDF with scripts, attached files or automatic actions is refused as `pdf_scrip
 
 - Your Integrator key. Neither the catalogue nor the files service holds a seller Integrator key, a wallet key or any funds, and Soukbase never asks for one.
 - Your delivered payload, unless you chose hosted delivery or wrote your `instant_text` in the form with uploads on; then only the files service holds it, encrypted. The catalogue reads a stored text only to send it to your shop when you allowed that, and keeps no copy.
-- Your own webhook endpoint and its secret: the catalogue never sees them. For hosted file delivery, after you give the catalogue permission, the catalogue asks APIbase for your store's webhook secret once and passes it to the files service, which keeps it encrypted. The catalogue keeps no copy.
+- Your own webhook endpoint and its secret: the catalogue never sees them. For hosted file delivery, each time you give the catalogue permission (the first time, and again after you stopped it on apibase.pro), the catalogue asks APIbase for your store's webhook secret and passes it to the files service, which keeps it encrypted. The catalogue keeps no copy.
 - Your money. Buyers pay your wallet directly; Soukbase does not hold it.
 
 Soukbase does see what is public in your shop (the catalog item) and the order events above.
