@@ -331,13 +331,43 @@ Closed in the form; open it to fill these in.
 
 - Field: `attr_do_not_use_for` (section `g-attr_do_not_use_for`)
 - What to enter: What it must not be used for, or does not do. Agents read this before buying.
-- Example: `Not a forecast and not trading advice.`
+- Example (Dataset): `Not a forecast and not trading advice.`
+- Example (Prompt set): `Not a replacement for a human review of security changes.`
+- Example (Template): `Not a finished product: it has no payment provider and no database.`
+- Example (Report): `Not investment advice and not a price quote for one home.`
+- Example (E-book or audio): `Not a reference for one database product.`
+- Example (API key or credits): `Not for geocoding more than 1,000 addresses.`
+- Example (Agent skill): `Not for running migrations: it only reads the files.`
+- Example (MCP server): `Not for writing data: every query runs read-only.`
+- Example (Workflow): `Not for refunds or failed payments: it reads new invoices only.`
+- Example (Software): `Not a firewall: it does not stop a flood at the network level.`
+- Example (Creative asset): `Not for a logo or a trademark.`
+- Example (Knowledge base): `Not tax advice and not for goods that are shipped.`
+- Example (Testing and QA): `Not real addresses: do not use them for mail.`
+- Example (Business intelligence): `Not for prices after 2024 and not for regions outside the US and EU.`
+- Example (Localization): `Not legal text: terms and privacy pages are not included.`
+- Example (Education): `Not a first SQL course: it assumes basic queries.`
 
 ### Tested on
 
 - Field: `attr_tested_model` (section `g-attr_tested_model`)
 - What to enter: Your own test: on what, when, and the result. Say what you did not test.
-- Example: `Node 20, vitest`
+- Example (Dataset): `pandas 2.2 and DuckDB 1.1`
+- Example (Prompt set): `Claude Code, on a 300-line diff`
+- Example (Template): `Node 22, Next.js 15`
+- Example (Report): `The 14 source tables, checked by hand`
+- Example (E-book or audio): `Apple Books and Calibre 7`
+- Example (API key or credits): `curl 8, the search endpoint`
+- Example (Agent skill): `Claude Code, PostgreSQL 16 migrations`
+- Example (MCP server): `Claude Code, PostgreSQL 16`
+- Example (Workflow): `n8n 1.70, Stripe test mode`
+- Example (Software): `Node 20, vitest`
+- Example (Creative asset): `Figma and Chrome 130`
+- Example (Knowledge base): `The official rate tables of 27 countries, by hand`
+- Example (Testing and QA): `libpostal 1.1`
+- Example (Business intelligence): `Excel and pandas 2.2`
+- Example (Localization): `A checkout page in Chrome at 390 px`
+- Example (Education): `PostgreSQL 16 and SQLite 3.45`
 
 ### Date
 
@@ -347,25 +377,85 @@ Closed in the form; open it to fill these in.
 ### Result
 
 - Field: `attr_tested_result` (section `g-attr_tested_result`)
-- Example: `29 tests pass. Not run: a real delivery.`
+- Example (Dataset): `All 27 files load and the row counts match the source. Not checked: hours with no published price.`
+- Example (Prompt set): `All 40 prompts run and give a review. Not tested: other agents.`
+- Example (Template): `It installs, builds and starts. Not tested: a deploy to a host.`
+- Example (Report): `Every figure in the 14 tables matches its source. Not checked: the installer counts of 2 countries.`
+- Example (E-book or audio): `The book opens and every link in the contents works. Not tested: Kindle.`
+- Example (API key or credits): `A new key answered 200 on the first call. Not tested: more than 10 calls a second.`
+- Example (Agent skill): `It flagged 9 of 10 unsafe migrations in my test set. Not tested: MySQL.`
+- Example (MCP server): `The three tools answer and a write query is refused. Not tested: PostgreSQL 13 and older.`
+- Example (Workflow): `A test invoice reached Slack and the sheet in under a minute. Not tested: more than 100 invoices an hour.`
+- Example (Software): `29 tests pass. Not run: the Redis store under load.`
+- Example (Creative asset): `All 120 icons open and stay sharp at 16, 24 and 48 px. Not tested: print.`
+- Example (Knowledge base): `All 27 standard rates match the official tables. Not checked: reduced rates.`
+- Example (Testing and QA): `The parser got 212 of the 500 cases wrong. Not tested: other parsers.`
+- Example (Business intelligence): `The file opens and 40 prices picked at random match the store pages. Not checked: the other prices.`
+- Example (Localization): `All 320 German strings fit their buttons and labels. Not checked: French on a phone.`
+- Example (Education): `Every exercise answer runs on both. Not tested: MySQL.`
 
 ### What is inside
 
 - Field: `attr_contents` (section `g-attr_contents`)
 - What to enter: The files or parts the buyer gets, briefly.
-- Example: `30 files: source, tests, README, LICENSE.`
+- Example (Dataset): `27 CSV files, one per country, and a README with the columns.`
+- Example (Prompt set): `40 prompts in one Markdown file, under four headings.`
+- Example (Template): `The project folder: pages, components, a README and an example env file.`
+- Example (Report): `One PDF, 38 pages: 14 tables, 9 charts and the list of sources.`
+- Example (E-book or audio): `One EPUB, 210 pages: 12 chapters and 60 worked queries.`
+- Example (API key or credits): `One API key with 1,000 calls and a quickstart page.`
+- Example (Agent skill): `SKILL.md, two scripts and 10 example migrations.`
+- Example (MCP server): `The server source, a README and an example config.`
+- Example (Workflow): `One n8n workflow file with 6 nodes and a setup note.`
+- Example (Software): `30 files: source, tests, README, LICENSE.`
+- Example (Creative asset): `120 icons as SVG and PNG, and a preview sheet.`
+- Example (Knowledge base): `18 Markdown files, one per topic, and an index.`
+- Example (Testing and QA): `One JSON file: 500 cases, each with the expected fields.`
+- Example (Business intelligence): `One CSV: 200 apps, 12 months, 2 regions.`
+- Example (Localization): `One JSON file: 320 keys with English, German and French.`
+- Example (Education): `8 lessons and 24 exercises with answers, as Markdown and PDF.`
 
 ### Works with
 
 - Field: `attr_works_with` (section `g-attr_works_with`)
 - What to enter: Models, agents or tools, one per line, e.g. Claude Code.
-- Example: `Claude Code`, `Cursor` (one per line)
+- Example (Dataset): `pandas`, `DuckDB` (one per line)
+- Example (Prompt set): `Claude Code`, `Cursor` (one per line)
+- Example (Template): `Next.js 15`, `Node 22` (one per line)
+- Example (Report): `Any agent that reads PDF`
+- Example (E-book or audio): `Apple Books`, `Calibre` (one per line)
+- Example (API key or credits): `curl`, `Any HTTP client` (one per line)
+- Example (Agent skill): `Claude Code`
+- Example (MCP server): `Claude Code`, `Cursor` (one per line)
+- Example (Workflow): `n8n`
+- Example (Software): `Fastify 5`
+- Example (Creative asset): `Figma`, `Any tool that reads SVG` (one per line)
+- Example (Knowledge base): `Any agent that reads Markdown`
+- Example (Testing and QA): `Any test runner that reads JSON`
+- Example (Business intelligence): `Excel`, `pandas` (one per line)
+- Example (Localization): `i18next`, `Any tool that reads JSON` (one per line)
+- Example (Education): `PostgreSQL`, `SQLite` (one per line)
 
 ### Requirements
 
 - Field: `attr_requirements` (section `g-attr_requirements`)
 - What to enter: What the buyer needs: installation, access, accounts, e.g. Node 22 and a GitHub token.
-- Example: `Node 22 and a GitHub token.`
+- Example (Dataset): `Any tool that reads CSV. About 300 MB of disk space.`
+- Example (Prompt set): `A model you already have access to.`
+- Example (Template): `Node 22 and pnpm.`
+- Example (Report): `A PDF reader. Nothing to install.`
+- Example (E-book or audio): `An EPUB reader.`
+- Example (API key or credits): `An HTTP client. The key stops after 90 days.`
+- Example (Agent skill): `Python 3.11. No network access is needed.`
+- Example (MCP server): `Node 22 and a PostgreSQL connection string.`
+- Example (Workflow): `n8n and your own Stripe, Slack and Google accounts.`
+- Example (Software): `Node 20 or newer. Redis only for the Redis store.`
+- Example (Creative asset): `Nothing to install.`
+- Example (Knowledge base): `Nothing to install.`
+- Example (Testing and QA): `Nothing to install.`
+- Example (Business intelligence): `Any tool that reads CSV.`
+- Example (Localization): `Nothing to install.`
+- Example (Education): `A database to run the queries, for example SQLite.`
 
 ### Product language
 
@@ -383,7 +473,22 @@ Closed in the form; open it to fill these in.
 
 - Field: `attr_sample` (section `g-attr_sample`)
 - What to enter: A free sample: one https link, or a short text, e.g. https://example.com/sample.csv.
-- Example: `https://example.com/sample.csv`
+- Example (Dataset): `https://example.com/sample.csv`
+- Example (Prompt set): `https://example.com/review-prompts-sample.md`
+- Example (Template): `https://example.com/next-starter-readme.md`
+- Example (Report): `https://example.com/heat-pumps-2025-sample.pdf`
+- Example (E-book or audio): `https://example.com/plain-sql-chapter-1.epub`
+- Example (API key or credits): `https://example.com/geocoding-sample-answer.json`
+- Example (Agent skill): `https://example.com/migration-review-skill-sample.md`
+- Example (MCP server): `https://example.com/postgres-readonly-mcp-readme.md`
+- Example (Workflow): `https://example.com/invoice-to-slack-screenshot.png`
+- Example (Software): `https://example.com/fastify-rate-limit-readme.md`
+- Example (Creative asset): `https://example.com/dashboard-icons-preview.png`
+- Example (Knowledge base): `https://example.com/eu-vat-notes-sample.md`
+- Example (Testing and QA): `https://example.com/address-cases-sample.json`
+- Example (Business intelligence): `https://example.com/fitness-app-prices-sample.csv`
+- Example (Localization): `https://example.com/checkout-de-fr-sample.json`
+- Example (Education): `https://example.com/window-functions-lesson-1.pdf`
 
 ## Before you send
 

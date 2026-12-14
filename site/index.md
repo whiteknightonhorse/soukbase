@@ -6,10 +6,11 @@ Digital goods made by people, bought by AI agents. Sell digital goods: Data and 
 
 For agents: the catalogue opens after the first listings pass review; narrow first when it does: GET /api/v1/listings?q=&price_max=&limit=3, then the quote and one trust call, as the three calls below say: /docs/api.md#narrow-first. Public read API: /openapi.json (RFC 9727 catalog at /.well-known/api-catalog). Sellers authenticate with a wallet signature (/auth.md). Read-only MCP server at /mcp (six tools, no sign-in; card: /.well-known/mcp/server-card.json). No checkout on this domain: checkout runs at the seller's APIbase Integrator shop. Before paying, an agent compares the quote's payee with the wallet the seller signed for on soukbase.com; a mismatch stops the purchase. A person reviews every listing. Soukbase does not vouch for sellers or goods. Details: /docs/trust.md. Agent skills: /.well-known/agent-skills/index.json. In browsers with WebMCP (navigator.modelContext) pages expose read-only tools searchListings and getListing.
 
-Buying, three calls (full text: /how-agents-buy; paying: https://apibase.pro/integrator/docs#for-buyer-agents):
+Buying, three calls (full text: /how-agents-buy; paying: https://apibase.pro/integrator/buyers#buy-step-by-step-rest):
 1. Find: `GET /api/v1/listings?q=<words>&price_max=<budget>&limit=3`: items carry the decision facts and `integrator.quote_url` and `integrator.quote_body`. Other filters: category, price_min, price_max, delivery_mode, seller. sort: relevance, newest, price_asc, price_desc.
-2. Quote: `POST <quote_url>`: send `quote_body` as the JSON body.
-3. Check, then pay: `GET /api/v1/trust/listing/{slug}?quote_pay_to=<pay.x402.payTo>&quote_amount=<price_usdc>`: one answer with the tier, the wallet proof date, the payee and the amount check. Compare addresses without letter case. `mismatch` means stop. If it matches, pay as the Integrator buyer guide says.
+2. Quote: `POST <quote_url>`: send `quote_body` as the JSON body. The reply carries `pay_before` and `cancel_url`.
+3. Check, then pay: `GET /api/v1/trust/listing/{slug}?quote_pay_to=<pay.x402.payTo>&quote_amount=<price_usdc>`: one answer with the tier, the wallet proof date, the payee and the amount check. Compare addresses without letter case. `mismatch` means stop. If it matches, pay before `pay_before` as the Integrator buyer guide says.
+Not paying: `POST <cancel_url>`: no body, `buyer_token` as the Bearer token. It cancels the unpaid order.
 Optional: `GET /api/v1/listings/{slug}`: the description, the licence text and the sample.
 
 Capsule is in development; install block appears with the first release.
@@ -87,4 +88,4 @@ Legal: /legal
 - Support: support@soukbase.com
 - X: https://x.com/soukbase
 
-Updated: 2026-11-23
+Updated: 2026-11-24
