@@ -20,13 +20,14 @@
 
 ## What is excluded
 
-The four main order numbers count only orders that are in live mode (`livemode` true), not flagged `is_test`, and not paid by one of the operator's own wallets or by a wallet on the test-wallet list that APIbase publishes at https://apibase.pro/policy/test-wallets.json. Soukbase reads that list once a day; a wallet that was on it stays excluded after it leaves the list. Sandbox purchases, test SKUs, the operator buying from its own shop and purchases from a listed test wallet go to `orders.dogfood_test` and nowhere else. Orders of a first-party seller stay under `first_party` whoever paid, unless they are test or sandbox orders.
+The four main order numbers count only orders that are in live mode (`livemode` true), not flagged `is_test`, and not paid by one of the operator's own wallets or by a wallet on the test-wallet list that APIbase publishes at https://apibase.pro/policy/test-wallets.json. An order whose report carries an all-zero transaction hash is flagged `is_test` when it is stored, because no payment stands behind it. Soukbase reads that list once a day; a wallet that was on it stays excluded after it leaves the list. Sandbox purchases, test SKUs, the operator buying from its own shop and purchases from a listed test wallet go to `orders.dogfood_test` and nowhere else. Orders of a first-party seller stay under `first_party` whoever paid, unless they are test or sandbox orders.
 
 An order counts once the files service has reported the shop's signed order.paid; a later refund or dispute does not remove it from the count.
 
 ## Corrections
 
 - 17 November 2026: from 15 November 2026 to 17 November 2026 `orders.external_orders` and `orders.external_unique_payers` showed 1. That order was paid from a test wallet of the APIbase team and should not have been counted. It was moved to `orders.dogfood_test`.
+- 2026-12-23: from 11 November 2026 to 2026-12-23 `orders.first_party` included one order that was a check of the service, reported with an all-zero transaction hash and no payment. It was moved to `orders.dogfood_test`; its receipt stays and says it is a test.
 
 ## /healthz
 

@@ -1,4 +1,4 @@
-Version 1.8 - effective 2026-11-23 - sha256 e59e8560cfd1a5161b0bb849a637e57f7dfba1a3c44b072af0dbc80a7e5bb8b0
+Version 1.9 - effective 2026-12-23 - sha256 e59e8560cfd1a5161b0bb849a637e57f7dfba1a3c44b072af0dbc80a7e5bb8b0
 
 # Soukbase Seller Agreement
 
