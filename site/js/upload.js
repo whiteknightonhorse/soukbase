@@ -8,6 +8,7 @@
   "use strict";
   var d = document, win = window;
   var POLL_FAST_MS = 2000, POLL_FAST_FOR_MS = 30000, POLL_SLOW_MS = 5000, POLL_MAX_MS = 1800000;
+  var REFUSED_WAIT_MS = 10000;
   var GIB = 1073741824;
   var FORMATS = { "application/pdf": "PDF", "application/epub+zip": "EPUB", "application/zip": "ZIP", "text/plain": "Text", "text/markdown": "Markdown", "application/json": "JSON", "application/x-ndjson": "JSONL", "text/csv": "CSV", "image/png": "PNG", "image/jpeg": "JPEG", "image/webp": "WebP" };
   var REASONS = {
@@ -157,8 +158,8 @@
     win.addEventListener("beforeunload", function (ev) { if (!busy) return; ev.preventDefault(); ev.returnValue = ""; });
 
     function stop() { if (timer) win.clearTimeout(timer); timer = 0; }
-    function read() {
-      var id = input.value;
+    function read(id) {
+      id = id || input.value;
       if (!id) return Promise.resolve(null);
       return win.fetch(api + "/" + encodeURIComponent(id), { credentials: "same-origin", headers: { accept: "application/json" } })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, json: j }; }); })
@@ -189,6 +190,20 @@
     }
 
     function fail(me) { if (me !== run) return; busy = false; xhr = null; input.value = ""; show({ state: "failed" }); }
+    /* T-1007: a PUT that did not end in 202 reads the upload once; only a rejected row changes the words. */
+    function refused(me, id) {
+      if (me !== run) return;
+      busy = false; xhr = null; input.value = "";
+      var done = false;
+      var wait = win.setTimeout(function () { end(null); }, REFUSED_WAIT_MS);
+      function end(up) {
+        if (done) return;
+        done = true; win.clearTimeout(wait);
+        if (me !== run) return;
+        if (up) show(up); else fail(me);
+      }
+      read(id).then(function (r) { end(r && r.status === 200 && r.json.state === "rejected" ? r.json : null); });
+    }
     function choose(file) {
       var c = form ? form.querySelector('input[name="category"]:checked') : null;
       if (!c) { show("unavailable", { error: "Choose a category first." }); return; }
@@ -223,13 +238,13 @@
       x.upload.onprogress = function (e) { if (me === run && e.lengthComputable) progress(file, e.loaded, e.total); };
       x.onload = function () {
         if (me !== run) return;
-        if (x.status !== 202) return fail(me);
+        if (x.status !== 202) return refused(me, id);
         busy = false; xhr = null;
         input.value = id; live = file.name;
         show({ state: "scanning", reason: null, name: file.name, bytes: null, sha256: null, mime: null, quota: quota || { used: 0, max: GIB } });
         poll(me);
       };
-      x.onerror = function () { fail(me); };
+      x.onerror = function () { refused(me, id); };
       x.onabort = function () { fail(me); }; /* Cancel makes this callback stale first, see cancel() */
       x.send(file);
     }
