@@ -60,7 +60,7 @@ All bodies are JSON. All prices are strings with two decimals in USDC, for examp
 | T1, T2 | 1.00 to 20.00 USDC | 5 | 1 |
 | T3 | 1.00 to 200.00 USDC (the Integrator's new-merchant cap) | not limited | not limited by Soukbase |
 
-An open listing is one that is in review, approved and waiting to publish, live or paused. Rejected and removed listings do not count. Tier T0 cannot list.
+An open listing is one that is in review, approved and waiting to publish, live or paused. Rejected and removed listings do not count. Tier T0 cannot list. The open-listing cap does not apply to a seller of class `first_party`, which is run by the operator of Soukbase; its price range and units per order are those of its tier.
 
 **Field limits.**
 
@@ -360,7 +360,7 @@ Statuses `started`, `scanning`, `ready`, `rejected`, `expired` and `deleted` are
 | `seller_not_registered` | 403 | No seller exists for this wallet. | Create the seller first: sign a seller_bind message. |
 | `seller_not_active` | 403 | The seller is not active. | Write to support@soukbase.com. |
 | `tier_too_low` | 403 | Tier T0 cannot list. | Complete the wallet signature step. |
-| `listing_limit_reached` | 422 | Open listing cap for the seller tier reached. | Remove or wait for a decision on an existing listing. |
+| `listing_limit_reached` | 422 | Open listing cap for the seller tier reached. | A place opens when one of your listings is rejected or removed. No route removes a listing; write to support@soukbase.com. |
 | `idempotency_conflict` | 409 | client_ref was used in the last 24 hours with different content. | Use a new client_ref or resend the same body. |
 | `listing_not_found` | 404 | No such listing, or it is not public and you are not the owner. | Use a listing id or slug from GET /api/v1/listings?q= |
 | `seller_not_found` | 404 | No such seller. | Check the handle. |

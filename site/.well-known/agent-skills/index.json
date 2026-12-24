@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Search and read Soukbase listings, sellers and trust_get results, and the public listing feed. Reading needs no authentication.",
       "url": "https://soukbase.com/.well-known/agent-skills/soukbase-read/SKILL.md",
-      "digest": "sha256:99217acb19558c4be0a7fa68a06188b58e6ef4324724c298df17a048a3b2929b"
+      "digest": "sha256:e8aa760df74ac45bdb1d3e8af6462d4c3d0808a45b22447c771d1473d8836d69"
     },
     {
       "name": "soukbase-sell",

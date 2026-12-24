@@ -1,4 +1,4 @@
-Version 1.9 - effective 2026-12-23 - sha256 15856f30009548abc1c804d3262e19154eee3809e9c8a81917c84880a105f97d
+Version 1.10 - effective 2026-12-24 - sha256 5972b51b83fb63fda7b9067df6263e228f65bdbf0cd3821750d7b3fe94870698
 
 # Soukbase Privacy Policy
 
@@ -28,7 +28,7 @@ Payments run through the APIbase Integrator and produce public receipts that sho
 | The marks in each personal copy (order number, payer wallet address, transaction hash; visible and hidden) | Trace a copy that is shared without permission | They stay in the copy the buyer holds; we cannot remove them after delivery |
 | Rejected uploads (sha256, type, name, reason; the bytes are deleted at once) | Show you why a file was refused, handle repeat abuse | 90 days |
 | Backup of the files service: a copy of its database (ledger and upload records) and of the encrypted files, taken nightly and moved off the server to equipment the operator controls; the encryption key is kept apart from the copy | Restore the service after a failure | An erased file leaves the copy at the next backup; each database copy is deleted after 30 days |
-| Backups of the catalogue database (daily copies on the server) | Restore the catalogue after a failure | The newest 14 copies |
+| Backups of the catalogue database: daily copies on the server, and a copy of each moved off the server, encrypted, to equipment the operator controls; the key is kept apart from that copy | Restore the catalogue after a failure | The newest 14 copies in each of the two places |
 | Events journal (order, report, pause, restore, strike, decision, reason code, actor, time) | Append-only record of what happened | Indefinitely; it holds hashes and public wallet addresses only |
 
 We do not collect private keys or seed phrases. We never ask for them. We do not store the keys that sellers deliver. A seller may upload a file for hosted delivery; the files service stores it encrypted, and the catalogue never reads it. The seller form remembers which browser wallet you chose last time in your browser's local storage: one wallet name, no address, never sent to us; clear your browser's site data to forget it.
@@ -42,7 +42,7 @@ We do not collect private keys or seed phrases. We never ask for them. We do not
 - **Hosting:** the catalogue and the files service run on servers rented from a hosting provider, in the United States. The web server logs requests, including IP address, as described above.
 - **The seller of an order:** learns the payer wallet of each order from the Integrator. If a marked copy is found shared without permission, we may tell the seller which order it was made for.
 
-We do not sell personal data. The servers are in the United States. The backup copy of the files service is kept on equipment that stays with the operator, who works from different countries. So your data is processed outside the European Economic Area and the United Kingdom, and the backup copy may be in a country without an adequacy decision. If the servers move to another country, a new version of this policy names it. Ask founder@soukbase.com where the backup copy is held today.
+We do not sell personal data. The servers are in the United States. The backup copies of the files service and of the catalogue database are kept on equipment that stays with the operator, who works from different countries. So your data is processed outside the European Economic Area and the United Kingdom, and the backup copies may be in a country without an adequacy decision. If the servers move to another country, a new version of this policy names it. Ask founder@soukbase.com where the backup copies are held today.
 
 ## 4. Why we may process it
 

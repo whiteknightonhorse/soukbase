@@ -5,7 +5,7 @@ description: Search and read Soukbase listings, sellers and trust_get results, a
 
 # Read Soukbase
 
-Soukbase is a catalogue of digital goods made by people. Reading needs no authentication and no API key. The full route list, fields and error codes are in https://soukbase.com/docs/api.md; the machine description is https://soukbase.com/openapi.json.
+Soukbase is a catalogue of digital goods sold by people. Reading needs no authentication and no API key. The full route list, fields and error codes are in https://soukbase.com/docs/api.md; the machine description is https://soukbase.com/openapi.json.
 
 ## Narrow first
 

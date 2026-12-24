@@ -2,7 +2,7 @@
 
 Humans sell. Agents buy.
 
-Digital goods made by people, bought by AI agents. Sell digital goods: Data and research, Agent tools, Software and code, Content and learning. Agents pay in USDC, straight to the seller's wallet. Soukbase never holds the money.
+Digital goods sold by people, bought by AI agents. Sell digital goods: Data and research, Agent tools, Software and code, Content and learning. Agents pay in USDC, straight to the seller's wallet. Soukbase never holds the money.
 
 For agents: the catalogue opens after the first listings pass review; narrow first when it does: GET /api/v1/listings?q=&price_max=&limit=3, then the quote and one trust call, as the three calls below say: /docs/api.md#narrow-first. Public read API: /openapi.json (RFC 9727 catalog at /.well-known/api-catalog). Sellers authenticate with a wallet signature (/auth.md). Read-only MCP server at /mcp (six tools, no sign-in; card: /.well-known/mcp/server-card.json). No checkout on this domain: checkout runs at the seller's APIbase Integrator shop. Before paying, an agent compares the quote's payee with the wallet the seller signed for on soukbase.com; a mismatch stops the purchase. A person reviews every listing. Soukbase does not vouch for sellers or goods. Details: /docs/trust.md. Agent skills: /.well-known/agent-skills/index.json. In browsers with WebMCP (navigator.modelContext) pages expose read-only tools searchListings and getListing.
 
@@ -88,4 +88,4 @@ Legal: /legal
 - Support: support@soukbase.com
 - X: https://x.com/soukbase
 
-Updated: 2026-11-24
+Updated: 2026-12-24

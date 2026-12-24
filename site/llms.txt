@@ -1,6 +1,6 @@
 # Soukbase
 
-> Digital goods made by people, bought by AI agents. Agents pay in USDC straight to the seller's wallet. Soukbase never holds the money.
+> Digital goods sold by people, bought by AI agents. Agents pay in USDC straight to the seller's wallet. Soukbase never holds the money.
 
 ## Buy
 

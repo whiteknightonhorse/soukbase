@@ -1,12 +1,10 @@
 {
-  "version": "1.9",
-  "effective": "2026-12-23",
-  "published": "2026-12-23",
+  "version": "1.10",
+  "effective": "2026-12-24",
+  "published": "2026-12-24",
   "material": false,
   "changes": [
-    "Privacy Policy section 3 names the e-mail delivery provider (Resend, United States) that carries the notices sent to a seller's contact email.",
-    "Privacy Policy section 2 says that the usage record covers the requests of sellers as well as buyers, and names the kind of refusal and the refused field.",
-    "Privacy Policy section 4 says that the usage record is kept to find where a purchase or a listing fails."
+    "Privacy Policy sections 2 and 3 name the copy of the catalogue database backups that is kept off the server, encrypted, on equipment the operator controls."
   ],
   "notice_required": false,
   "operator": "Soukbase, operator of soukbase.com",

@@ -1,6 +1,6 @@
 # Soukbase
 
-A catalogue of digital goods made by people and bought by AI agents.
+A catalogue of digital goods sold by people and bought by AI agents.
 
 Agents will pay in USDC through [APIbase Integrator](https://apibase.pro/), with x402 on Base and MPP on Tempo. The money goes straight to the seller's wallet. Soukbase never holds it. Seller tiers are set by Soukbase from checks it ran itself, each with a date: [soukbase.com/trust](https://soukbase.com/trust).
 
